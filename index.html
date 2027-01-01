@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Transport | Management Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#14243b;color:white;padding:25px 16px}
+.brand{font-size:20px;font-weight:700;padding:8px 12px 32px}
+.brand span{color:#55c4a4}
+.nav-label{font-size:11px;color:#91a2b8;margin:18px 12px 10px;text-transform:uppercase}
+.nav button{width:100%;border:0;background:transparent;color:#cbd5e1;text-align:left;padding:13px 14px;border-radius:8px;margin:3px 0;cursor:pointer;font-size:14px}
+.nav button:hover,.nav button.active{background:#263e5d;color:white}
+.main{flex:1;min-width:0;padding:28px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+h1{font-size:25px}
+.subtitle{color:#8490a3;font-size:13px;margin-top:7px}
+.profile{background:white;padding:10px 15px;border-radius:9px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-bottom:25px}
+.card{background:white;border:1px solid #e9edf3;border-radius:12px;padding:20px}
+.card small{color:#8792a3;font-size:13px}
+.number{font-size:28px;font-weight:700;margin:13px 0 5px}
+.green{color:#159b76;font-size:12px}
+.panel{background:white;border:1px solid #e9edf3;border-radius:12px;padding:22px;margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.panel h2{font-size:17px}
+button.primary{background:#176b57;color:white;border:0;border-radius:7px;padding:10px 15px;cursor:pointer}
+button.primary:hover{background:#105442}
+.search{padding:10px;border:1px solid #dce2eb;border-radius:7px;width:210px;max-width:100%}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+th{color:#8490a3;font-weight:600;background:#f8fafc}
+th,td{padding:14px 12px;border-bottom:1px solid #edf0f4}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;background:#e7f7ef;color:#13845c}
+.pending{background:#fff4df;color:#a56b0b}
+.content-section{display:none}
+.content-section.active{display:block}
+.welcome{background:#183b55;color:white;border-radius:12px;padding:24px;margin-bottom:22px}
+.welcome p{color:#d1e1e9;font-size:13px;margin-top:9px}
+.empty{padding:40px;text-align:center;color:#8994a5}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{padding:8px}.nav{display:flex;overflow-x:auto}.nav-label{display:none}.nav button{white-space:nowrap;width:auto}.main{padding:20px 14px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:14px}.number{font-size:23px}.top{align-items:flex-start}.profile{display:none}.panel{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">OPEN <span>TRANSPORT</span></div>
+  <div class="nav-label">Main Menu</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="vehicles">▣ Vehicles</button>
+    <button data-page="drivers">♙ Drivers</button>
+    <button data-page="trips">↗ Trips</button>
+    <button data-page="bookings">▤ Bookings</button>
+    <button data-page="expenses">₹ Expenses</button>
+    <button data-page="reports">▥ Reports</button>
+  </nav>
+  <div class="nav-label">System</div>
+  <nav class="nav">
+    <button data-page="settings">⚙ Settings</button>
+  </nav>
+</aside>
+
+<main class="main">
+<header class="top">
+  <div>
+    <h1 id="page-title">Dashboard Overview</h1>
+    <p class="subtitle">Transport business management at a glance</p>
+  </div>
+  <div class="profile">Administrator · Demo Account</div>
+</header>
+
+<section id="dashboard" class="content-section active">
+  <div class="welcome">
+    <h2>Welcome to Open Transport</h2>
+    <p>Manage your fleet, drivers, trips and business operations from one place.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><small>Total Vehicles</small><div class="number">24</div><span class="green">Fleet overview</span></div>
+    <div class="card"><small>Active Drivers</small><div class="number">18</div><span class="green">Driver overview</span></div>
+    <div class="card"><small>Active Trips</small><div class="number">12</div><span class="green">Trip overview</span></div>
+    <div class="card"><small>Pending Bookings</small><div class="number">5</div><span class="green">Booking overview</span></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Recent Trips</h2><button class="primary" onclick="showPage('trips')">View All</button></div>
+    <table><thead><tr><th>Trip ID</th><th>Vehicle</th><th>Destination</th><th>Status</th></tr></thead>
+    <tbody>
+    <tr><td>TR-1001</td><td>Truck 01</td><td>Jaipur</td><td><span class="status">In Transit</span></td></tr>
+    <tr><td>TR-1002</td><td>Truck 02</td><td>Delhi</td><td><span class="status pending">Scheduled</span></td></tr>
+    <tr><td>TR-1003</td><td>Truck 03</td><td>Jodhpur</td><td><span class="status">Completed</span></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="vehicles" class="content-section">
+<div class="panel">
+<div class="panel-head"><h2>Fleet Management</h2><button class="primary" onclick="alert('Vehicle creation will be added in the next development milestone.')">+ Add Vehicle</button></div>
+<table><thead><tr><th>Vehicle ID</th><th>Vehicle Type</th><th>Registration</th><th>Status</th></tr></thead>
+<tbody><tr><td>VH-001</td><td>Truck</td><td>DEMO-001</td><td><span class="status">Active</span></td></tr><tr><td>VH-002</td><td>Trailer</td><td>DEMO-002</td><td><span class="status">Active</span></td></tr><tr><td>VH-003</td><td>Mini Truck</td><td>DEMO-003</td><td><span class="status pending">Maintenance</span></td></tr></tbody></table>
+</div></section>
+
+<section id="drivers" class="content-section">
+<div class="panel"><div class="panel-head"><h2>Driver Management</h2><button class="primary" onclick="alert('Driver creation will be added in the next development milestone.')">+ Add Driver</button></div>
+<table><thead><tr><th>Driver ID</th><th>Name</th><th>Assigned Vehicle</th><th>Status</th></tr></thead>
+<tbody><tr><td>DR-001</td><td>Demo Driver 01</td><td>VH-001</td><td><span class="status">Active</span></td></tr><tr><td>DR-002</td><td>Demo Driver 02</td><td>VH-002</td><td><span class="status">Active</span></td></tr></tbody></table>
+</div></section>
+
+<section id="trips" class="content-section">
+<div class="panel"><div class="panel-head"><h2>Trip Management</h2><button class="primary" onclick="alert('Trip creation will be added in the next development milestone.')">+ Create Trip</button></div>
+<table><thead><tr><th>Trip ID</th><th>Vehicle</th><th>Route</th><th>Status</th></tr></thead>
+<tbody><tr><td>TR-1001</td><td>VH-001</td><td>Jaipur - Delhi</td><td><span class="status">In Transit</span></td></tr><tr><td>TR-1002</td><td>VH-002</td><td>Jaipur - Jodhpur</td><td><span class="status pending">Scheduled</span></td></tr></tbody></table>
+</div></section>
+
+<section id="bookings" class="content-section"><div class="panel"><h2>Customer Bookings</h2><div class="empty">Booking management module is under development.</div></div></section>
+<section id="expenses" class="content-section"><div class="panel"><h2>Expense Management</h2><div class="empty">Expense tracking module is under development.</div></div></section>
+<section id="reports" class="content-section"><div class="panel"><h2>Business Reports</h2><div class="empty">Reporting and analytics module is under development.</div></div></section>
+<section id="settings" class="content-section"><div class="panel"><h2>System Settings</h2><div class="empty">System configuration module is under development.</div></div></section>
+</main>
+</div>
+<script>
+function showPage(page){
+ document.querySelectorAll('.content-section').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>{
+  if(b.dataset.page===page)b.classList.add('active');
+ });
+ const names={dashboard:'Dashboard Overview',vehicles:'Fleet Management',drivers:'Driver Management',trips:'Trip Management',bookings:'Customer Bookings',expenses:'Expense Management',reports:'Business Reports',settings:'System Settings'};
+ document.getElementById('page-title').textContent=names[page];
+}
+document.querySelectorAll('.nav button').forEach(b=>{
+ b.addEventListener('click',()=>showPage(b.dataset.page));
+});
+</script>
+</body>
+</html>
